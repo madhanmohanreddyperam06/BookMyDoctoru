@@ -88,14 +88,15 @@
                     {% for appointment in appointments.items %}
                     <tr>
                         <td>{{ appointment.date.strftime('%d-%m-%Y') }}</td>
-                        <td>{{ appointment.time.strftime('%I:%M %p') }}</td>
+                        <td>{{ appointment.start_time.strftime('%H:%M') }} -
+                            {{ appointment.end_time.strftime('%H:%M') }}</td>
                         <td>
                             <a href="#" class="text-decoration-none">
                                 {{ appointment.patient.full_name }}
                             </a>
                         </td>
                         <td>
-                            <span class="badge bg-info">{{ appointment.slot.token_number }}</span>
+                            <span class="badge bg-info">{{ appointment.token_display }}</span>
                         </td>
                         <td>
                             {% if appointment.status == 'pending' %}

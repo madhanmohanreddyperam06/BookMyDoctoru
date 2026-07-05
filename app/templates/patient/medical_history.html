@@ -33,7 +33,8 @@
                 <p class="mb-1"><strong>Blood Group:</strong> {{ patient.blood_group or 'Not specified' }}</p>
                 <p class="mb-1"><strong>Allergies:</strong> {{ patient.allergies or 'None recorded' }}</p>
                 <p class="mb-0"><strong>Emergency Contact:</strong>
-                    {{ patient.emergency_contact_name or 'Not specified' }}</p>
+                    {{ patient.emergency_contact_name or 'Not specified' }}
+                </p>
             </div>
             <div class="col-md-4">
                 <h6 class="text-muted">Statistics</h6>
@@ -138,7 +139,8 @@
                     <div class="mt-2">
                         <small class="text-muted">
                             Appointment: {{ prescription.appointment.date.strftime('%b %d, %Y') }}<br>
-                            {{ prescription.appointment.time_display }}
+                            {{ prescription.appointment.start_time.strftime('%H:%M') }} -
+                            {{ prescription.appointment.end_time.strftime('%H:%M') }}
                         </small>
                     </div>
                 </div>

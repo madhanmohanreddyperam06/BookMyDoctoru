@@ -141,6 +141,7 @@
         </nav>
 
         <!-- Flash Messages -->
+        {% if request.endpoint not in ['auth.login', 'auth.register_patient'] %}
         <div class="container-fluid">
             {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
@@ -154,6 +155,7 @@
             {% endif %}
             {% endwith %}
         </div>
+        {% endif %}
 
         <!-- Content Wrapper -->
         <div class="content-wrapper {% block content_wrapper_class %}{% endblock %}">

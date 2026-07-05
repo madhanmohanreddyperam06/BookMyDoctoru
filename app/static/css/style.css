@@ -1,5 +1,517 @@
 /* Custom styles for Doctor Appointment System */
 
+/* Phone Input Group */
+.phone-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.country-code-select {
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 12px;
+    border: 2px solid #e9ecef;
+    background: #ffffff;
+    min-width: 140px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.country-code-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+    outline: none;
+}
+
+.phone-input-wrapper {
+    flex: 1;
+}
+
+.phone-hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* Hide mobile brand headers on desktop */
+.login-mobile-brand,
+.register-mobile-brand {
+    display: none;
+}
+
+/* Flash Messages */
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.flash-messages .alert {
+    border-radius: 12px;
+    padding: 14px 50px 14px 20px;
+    font-size: 15px;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.flash-messages .alert-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-color: #dc2626;
+}
+
+.flash-messages .alert-success {
+    background-color: #dcfce7;
+    color: #166534;
+    border-color: #16a34a;
+}
+
+.flash-messages .alert-warning {
+    background-color: #fef9c3;
+    color: #854d0e;
+    border-color: #ca8a04;
+}
+
+.flash-messages .alert-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border-color: #2563eb;
+}
+
+.flash-messages .btn-close {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1;
+    color: inherit;
+}
+
+.flash-messages .btn-close::before {
+    content: '×';
+}
+
+.flash-messages .btn-close:hover {
+    opacity: 1;
+}
+
+/* Mobile-specific alert adjustments */
+@media (max-width: 576px) {
+    .flash-messages .alert {
+        padding: 12px 180px 12px 15px;
+        font-size: 13px;
+        max-width: 100%;
+        box-sizing: border-box;
+        position: relative;
+        line-height: 1.4;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        min-height: 48px;
+    }
+
+    .flash-messages .btn-close {
+        position: absolute;
+        top: 50%;
+        right: 0px;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        z-index: 10;
+    }
+}
+
+/* Dashboard UI Enhancements */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15) !important;
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.icon-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover .icon-circle {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.badge-soft {
+    opacity: 0.9;
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+.table-row-hover {
+    transition: background-color 0.2s ease;
+}
+
+.table-row-hover:hover {
+    background-color: #f8f9fa;
+}
+
+.font-weight-medium {
+    font-weight: 500;
+}
+
+.fw-medium {
+    font-weight: 500 !important;
+}
+
+/* Gradient backgrounds for welcome cards */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%) !important;
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #117a8b 100%) !important;
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, #ffc107 0%, #d39e00 100%) !important;
+}
+
+/* Enhanced card styles */
+.card-modern {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card-modern:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card-header-modern {
+    background: linear-gradient(to right, #f8f9fa, #ffffff);
+    border-bottom: 2px solid #e9ecef;
+    padding: 1.25rem;
+    font-weight: 600;
+}
+
+/* Recent Appointments section enhancement */
+.card-modern .card-header-modern h6 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #007bff;
+}
+
+/* Make Recent Appointments card more prominent */
+.card-modern .card-header-modern {
+    background: linear-gradient(to right, #e7f1ff, #ffffff);
+    border-bottom: 3px solid #007bff;
+}
+
+.card-modern .list-group-item {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    margin-bottom: 8px;
+    padding: 12px 16px;
+}
+
+.card-modern .list-group-item:hover {
+    background-color: #e7f1ff;
+    border-color: #007bff;
+}
+
+/* Admin Dashboard Recent Appointments table enhancement */
+.table-modern tbody tr {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.2s ease;
+}
+
+.table-modern tbody tr:hover {
+    background-color: #e7f1ff;
+    border-bottom-color: #007bff;
+}
+
+.table-modern thead th {
+    background-color: #e9ecef;
+    font-weight: 600;
+    color: #495057;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table-modern td {
+    vertical-align: middle;
+    padding: 12px 16px;
+}
+
+/* Animated stats */
+.stat-number {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Pulse animation for important elements */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Smooth fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Enhanced table styles */
+.table-modern {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.table-modern thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.table-modern thead th {
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+/* Button enhancements */
+.btn-modern {
+    border-radius: 0.5rem;
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Progress bar enhancements */
+.progress-modern {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e9ecef;
+    overflow: hidden;
+}
+
+.progress-modern .progress-bar {
+    transition: width 0.6s ease;
+}
+
+/* Avatar styles */
+.avatar-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: white;
+    font-size: 1.1rem;
+}
+
+/* Status indicators */
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.status-dot.online {
+    background-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+}
+
+.status-dot.offline {
+    background-color: #6c757d;
+    box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+}
+
+/* Glass morphism effect */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Enhanced badge styles */
+.badge-modern {
+    padding: 0.4em 0.8em;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* Card with icon on left */
+.card-icon-left {
+    position: relative;
+    padding-left: 4rem;
+}
+
+.card-icon-left .card-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+/* Enhanced dropdown */
+.dropdown-modern .dropdown-menu {
+    border: none;
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    padding: 0.5rem;
+}
+
+.dropdown-modern .dropdown-item {
+    border-radius: 0.375rem;
+    padding: 0.6rem 1rem;
+    margin: 0.25rem 0;
+    transition: all 0.2s ease;
+}
+
+.dropdown-modern .dropdown-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(4px);
+}
+
+/* Enhanced pagination */
+.pagination-modern .page-link {
+    border: none;
+    border-radius: 0.375rem;
+    margin: 0 0.25rem;
+    color: #667eea;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.pagination-modern .page-link:hover {
+    background-color: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.pagination-modern .page-item.active .page-link {
+    background-color: #667eea;
+    border-color: #667eea;
+}
+
+/* Enhanced form inputs */
+.form-control-modern {
+    border: 2px solid #e9ecef;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control-modern:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+}
+
+/* Enhanced alert styles */
+.alert-modern {
+    border: none;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+}
+
+.alert-modern .alert-icon {
+    font-size: 1.5rem;
+    margin-right: 0.75rem;
+}
+
 /* Full Transparent Header for Dashboards */
 .navbar {
     background: rgba(0, 123, 255, 0.8) !important;
@@ -2066,6 +2578,7 @@ body {
         width: 100vw;
         padding: 0;
         margin: 0;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
     }
 
     .login-container,
@@ -2084,12 +2597,263 @@ body {
 
     .login-form-container,
     .register-form-container {
-        padding: 20px 15px;
+        padding: 20px 20px;
         width: 100%;
         display: flex;
         flex-direction: column;
         justify-content: center;
         min-height: 100vh;
+    }
+
+    /* Mobile brand header */
+    .login-mobile-brand,
+    .register-mobile-brand {
+        display: block;
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .mobile-brand-text {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #007bff;
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+    .login-top-message,
+    .register-top-message {
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .login-top-message h2,
+    .register-top-message h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #007bff;
+        margin-bottom: 8px;
+    }
+
+    .login-top-message p,
+    .register-top-message p {
+        font-size: 0.95rem;
+        color: #6c757d;
+    }
+
+    /* Mobile form improvements */
+    .login-form,
+    .register-form {
+        max-width: 100%;
+    }
+
+    /* Mobile phone input group */
+    .phone-input-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .country-code-select {
+        min-width: 100%;
+        padding: 12px 14px;
+        font-size: 15px;
+    }
+
+    .phone-input-wrapper {
+        width: 100%;
+    }
+
+    .phone-hint {
+        font-size: 0.75rem;
+    }
+
+    .form-group {
+        margin-bottom: 14px;
+    }
+
+    .form-group label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #2c3e50;
+        display: block;
+    }
+
+    .form-input {
+        padding: 12px 14px 12px 42px;
+        font-size: 15px;
+        border-radius: 12px;
+        border: 2px solid #e9ecef;
+        background: #ffffff;
+        transition: all 0.3s ease;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-input:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+        background: #ffffff;
+        outline: none;
+    }
+
+    .input-icon {
+        left: 14px;
+        font-size: 1.1rem;
+        color: #007bff;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    /* Mobile button improvements */
+    .login-btn,
+    .register-btn {
+        padding: 12px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        border-radius: 12px;
+        margin-top: 15px;
+        box-shadow: 0 4px 15px rgba(0, 123, 255, 0.25);
+        width: 100%;
+        letter-spacing: 0.5px;
+    }
+
+    .login-btn:active,
+    .register-btn:active {
+        transform: scale(0.97);
+    }
+
+    .login-btn i,
+    .register-btn i {
+        margin-left: 8px;
+    }
+
+    /* Mobile form options */
+    .form-options {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .remember-me {
+        display: flex;
+        align-items: center;
+    }
+
+    .remember-me input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-right: 8px;
+        cursor: pointer;
+    }
+
+    .remember-me label {
+        font-size: 0.9rem;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .forgot-password {
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+
+    /* Mobile bottom message */
+    .login-bottom-message,
+    .register-bottom-message {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 2px solid #e9ecef;
+        text-align: center;
+    }
+
+    .login-bottom-message p,
+    .register-bottom-message p {
+        font-size: 0.95rem;
+        margin: 0;
+    }
+
+    .login-bottom-message a,
+    .register-bottom-message a {
+        font-weight: 700;
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    /* Mobile form row */
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    /* Mobile terms checkbox */
+    .terms-group {
+        margin-bottom: 20px;
+    }
+
+    .terms-checkbox {
+        align-items: flex-start;
+        display: flex;
+    }
+
+    .terms-checkbox input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 3px;
+        margin-right: 10px;
+        flex-shrink: 0;
+    }
+
+    .terms-checkbox label {
+        font-size: 0.85rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .terms-link {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    /* Mobile flash messages */
+    .flash-messages {
+        margin-bottom: 20px;
+    }
+
+    .flash-messages .alert {
+        padding: 12px 180px 12px 15px;
+        font-size: 13px;
+        max-width: 100%;
+        box-sizing: border-box;
+        position: relative;
+        line-height: 1.4;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        min-height: 48px;
+    }
+
+    .flash-messages .btn-close {
+        position: absolute;
+        top: 50%;
+        right: 0px;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 28px;
+        font-size: 18px;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        z-index: 10;
     }
 
     /* Stack columns on mobile */

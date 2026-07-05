@@ -51,7 +51,9 @@
                 <h6 class="text-muted">Appointment Information</h6>
                 <div class="mb-3">
                     <p class="mb-1"><strong>Date:</strong> {{ appointment.date.strftime('%A, %B %d, %Y') }}</p>
-                    <p class="mb-1"><strong>Time:</strong> {{ appointment.time_display }}</p>
+                    <p class="mb-1"><strong>Time:</strong> {{ appointment.start_time.strftime('%H:%M') }} -
+                        {{ appointment.end_time.strftime('%H:%M') }}
+                    </p>
                     <p class="mb-1"><strong>Consultation Fee:</strong> ${{ "%.2f"|format(appointment.consultation_fee)
                         }}</p>
                     <p class="mb-1"><strong>Payment Status:</strong>
@@ -179,7 +181,8 @@
                 <p>{{ appointment.prescription.follow_up_instructions }}</p>
                 {% if appointment.prescription.follow_up_date %}
                 <p class="mb-0"><strong>Follow-up Date:</strong>
-                    {{ appointment.prescription.follow_up_date.strftime('%B %d, %Y') }}</p>
+                    {{ appointment.prescription.follow_up_date.strftime('%B %d, %Y') }}
+                </p>
                 {% endif %}
             </div>
         </div>
@@ -262,9 +265,11 @@
         <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
             <div>
                 <div class="fw-bold">{{ past_appointment.date.strftime('%b %d, %Y') }}</div>
-                <div class="text-muted">{{ past_appointment.time_display }}</div>
+                <div class="text-muted">{{ past_appointment.start_time.strftime('%H:%M') }} -
+                    {{ past_appointment.end_time.strftime('%H:%M') }}</div>
                 <div class="small">{{ past_appointment.doctor.full_name }} -
-                    {{ past_appointment.doctor.speciality.name }}</div>
+                    {{ past_appointment.doctor.speciality.name }}
+                </div>
             </div>
             <div class="text-end">
                 <span class="badge bg-{{ 'success' if past_appointment.status == 'completed' else 'danger' }}">

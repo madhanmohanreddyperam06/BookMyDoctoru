@@ -37,7 +37,8 @@
             <div class="col-md-6">
                 <h6>Appointment Information</h6>
                 <p class="mb-1"><strong>{{ appointment.date.strftime('%B %d, %Y') }}</strong></p>
-                <p class="mb-1">Time: {{ appointment.time_display }}</p>
+                <p class="mb-1">Time: {{ appointment.start_time.strftime('%H:%M') }} -
+                    {{ appointment.end_time.strftime('%H:%M') }}</p>
                 <p class="mb-1">Mode:
                     <span
                         class="badge bg-{{ 'primary' if appointment.consultation_mode == 'online' else 'secondary' }}">

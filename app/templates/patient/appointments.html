@@ -69,7 +69,8 @@
                         </td>
                         <td>
                             <div>{{ appointment.date.strftime('%b %d, %Y') }}</div>
-                            <div class="text-muted small">{{ appointment.time_display }}</div>
+                            <div class="text-muted small">{{ appointment.start_time.strftime('%H:%M') }} -
+                                {{ appointment.end_time.strftime('%H:%M') }}</div>
                             <div class="text-muted small">{{ appointment.token_display }}</div>
                         </td>
                         <td>

@@ -8,7 +8,7 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8.0+-orange.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-A comprehensive hospital appointment management system supporting Admin, Doctor, and Patient workflows with strict Online/Offline mode separation.
+A comprehensive hospital appointment management system supporting Admin, Doctor, and Patient workflows with strict Online/Offline mode separation. BookMyDoctor connects patients with qualified medical professionals for seamless healthcare experiences.
 
 ## 📋 Features
 
@@ -31,12 +31,13 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 
 ### Patient Role
 
-- **Dashboard**: Toggle between Online/Offline mode, view appointments
+- **Dashboard**: Toggle between Online/Offline mode, view appointments, health summary
 - **Doctor Filtering**: Filter by speciality, availability, and consultation mode
 - **Appointment Booking**: Select available shifts and slots, receive token numbers
 - **Medical History**: View past prescriptions and consultation notes
 - **Prescription Details**: Access detailed prescription records with medicines
 - **Online/Offline Appointments**: Join video consultations or view clinic information
+- **Enhanced Registration**: Country code support with phone number validation (10 digits)
 
 ## 🛠️ Tech Stack
 
@@ -363,7 +364,9 @@ The system uses the following main entities:
 - **Video Consultation**: Time-gated room-based video consultation system
 - **Interactive Dashboards**: Chart.js powered analytics and statistics
 - **Responsive Design**: Bootstrap 5 mobile-first responsive layout
-- **Enhanced UI/UX**: Modern login/register pages with Font Awesome icons
+- **Enhanced UI/UX**: Modern login/register pages with BookMyDoctor branding, mobile-optimized forms
+- **Phone Number Validation**: Country code selector with 10-digit validation for patient registration
+- **Improved Dashboard Visibility**: Enhanced Recent Appointments section with better visual hierarchy
 - **MySQL Database**: Production-ready relational database with sample data
 
 ## 🛠️ Technical Features

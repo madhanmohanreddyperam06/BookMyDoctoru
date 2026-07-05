@@ -49,7 +49,8 @@
                 <h6 class="text-muted">Appointment Information</h6>
                 <div class="mb-3">
                     <p class="mb-1"><strong>Date:</strong> {{ appointment.date.strftime('%A, %B %d, %Y') }}</p>
-                    <p class="mb-1"><strong>Time:</strong> {{ appointment.time_display }}</p>
+                    <p class="mb-1"><strong>Time:</strong> {{ appointment.start_time.strftime('%H:%M') }} -
+                        {{ appointment.end_time.strftime('%H:%M') }}</p>
                     <p class="mb-1"><strong>Consultation Fee:</strong> ${{ "%.2f"|format(appointment.consultation_fee)
                         }}</p>
                     <p class="mb-1"><strong>Payment Status:</strong>

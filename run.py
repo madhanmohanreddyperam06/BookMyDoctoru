@@ -5,4 +5,6 @@ from app.models import User
 app = create_app(os.getenv('FLASK_CONFIG') or 'default')
 
 if __name__ == '__main__':
-    socketio.run(app, debug=True, host='0.0.0.0', port=5000)
+    # Use environment variable to control debug mode
+    debug_mode = os.getenv('FLASK_DEBUG', 'False').lower() in ['true', '1', 'yes']
+    socketio.run(app, debug=debug_mode, host='0.0.0.0', port=5000)

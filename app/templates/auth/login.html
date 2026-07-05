@@ -11,7 +11,7 @@
         <div class="login-info">
             <div class="login-info-content">
                 <div class="login-header">
-                    <h1 class="login-brand">Doctor Appointment</h1>
+                    <h1 class="login-brand">BookMyDoctor</h1>
                     <p class="login-subtitle">Your Health, Our Priority</p>
                 </div>
                 <div class="login-features">
@@ -40,11 +40,30 @@
 
         <!-- Right Side - Login Form -->
         <div class="login-form-container">
+            <!-- Mobile Brand Header -->
+            <div class="login-mobile-brand">
+                <h1 class="mobile-brand-text">BookMyDoctor</h1>
+            </div>
+
             <!-- Top Welcome Message -->
             <div class="login-top-message">
                 <h2>Welcome Back</h2>
                 <p>Sign in to your account to continue</p>
             </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
 
             <!-- Login Form -->
             <form method="POST" id="loginForm" class="login-form">

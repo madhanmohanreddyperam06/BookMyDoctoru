@@ -11,7 +11,7 @@
         <div class="register-info">
             <div class="register-info-content">
                 <div class="register-header">
-                    <h1 class="register-brand">Join Doctor Appointment</h1>
+                    <h1 class="register-brand">Join BookMyDoctor</h1>
                     <p class="register-subtitle">Start your healthcare journey with us</p>
                 </div>
                 <div class="register-features">
@@ -40,6 +40,11 @@
 
         <!-- Right Side - Register Form -->
         <div class="register-form-container">
+            <!-- Mobile Brand Header -->
+            <div class="register-mobile-brand">
+                <h1 class="mobile-brand-text">BookMyDoctor</h1>
+            </div>
+
             <!-- Top Welcome Message -->
             <div class="register-top-message">
                 <h2>Create Account</h2>
@@ -97,10 +102,25 @@
 
                 <div class="form-group">
                     <label for="phone">Phone Number</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-phone input-icon"></i>
-                        <input type="tel" class="form-input" id="phone" name="phone" placeholder="Enter phone number">
+                    <div class="phone-input-group">
+                        <select class="country-code-select" id="country_code" name="country_code">
+                            <option value="+91">+91 (India)</option>
+                            <option value="+1">+1 (USA)</option>
+                            <option value="+44">+44 (UK)</option>
+                            <option value="+61">+61 (Australia)</option>
+                            <option value="+971">+971 (UAE)</option>
+                            <option value="+86">+86 (China)</option>
+                            <option value="+81">+81 (Japan)</option>
+                            <option value="+49">+49 (Germany)</option>
+                            <option value="+33">+33 (France)</option>
+                            <option value="+39">+39 (Italy)</option>
+                        </select>
+                        <div class="input-wrapper phone-input-wrapper">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" class="form-input" id="phone" name="phone" placeholder="Enter 10-digit phone number" maxlength="10" required>
+                        </div>
                     </div>
+                    <small class="phone-hint">Enter 10-digit phone number (excluding country code)</small>
                 </div>
 
                 <div class="form-row">
@@ -169,6 +189,17 @@
 {% block scripts %}
 <script>
     document.getElementById('registerForm').addEventListener('submit', function (e) {
+        const phoneInput = document.getElementById('phone');
+        const phone = phoneInput.value;
+
+        // Phone number validation - must be exactly 10 digits
+        if (!/^\d{10}$/.test(phone)) {
+            e.preventDefault();
+            alert('Please enter a valid 10-digit phone number (excluding country code)');
+            phoneInput.focus();
+            return;
+        }
+
         const button = this.querySelector('.register-btn');
         const btnText = button.querySelector('.btn-text');
         const btnIcon = button.querySelector('.fas');
@@ -183,6 +214,17 @@
             btnText.textContent = 'Create Account';
             btnIcon.className = 'fas fa-user-plus';
         }, 5000);
+    });
+
+    // Phone number input validation - only allow digits
+    document.getElementById('phone').addEventListener('input', function (e) {
+        // Remove any non-digit characters
+        this.value = this.value.replace(/\D/g, '');
+
+        // Limit to 10 digits
+        if (this.value.length > 10) {
+            this.value = this.value.slice(0, 10);
+        }
     });
 
     // Password confirmation validation

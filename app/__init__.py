@@ -4,6 +4,9 @@ from flask_login import LoginManager
 from flask_migrate import Migrate
 from flask_bcrypt import Bcrypt
 from flask_socketio import SocketIO
+from flask_talisman import Talisman
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from config import config
 
 # Initialize extensions
@@ -12,6 +15,8 @@ login_manager = LoginManager()
 migrate = Migrate()
 bcrypt = Bcrypt()
 socketio = SocketIO()
+talisman = None  # Will be initialized conditionally
+limiter = Limiter(key_func=get_remote_address)
 
 def create_app(config_name='default'):
     app = Flask(__name__)
@@ -23,6 +28,13 @@ def create_app(config_name='default'):
     migrate.init_app(app, db)
     bcrypt.init_app(app)
     socketio.init_app(app)
+    
+    # Initialize Flask-Limiter (works in all environments)
+    limiter.init_app(app)
+    
+    # Enable security headers for production only
+    if config_name == 'production':
+        talisman.init_app(app, force_https=True)
     
     # Configure login manager
     login_manager.login_view = 'auth.login'
