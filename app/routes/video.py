@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, flash, redirect, url_for
 from flask_login import login_required, current_user
 from app import db
 from app.models import Appointment
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 video = Blueprint('video', __name__)
 
@@ -26,7 +26,7 @@ def video_consultation(appointment_id):
         return redirect(url_for('main.index'))
     
     # Check if appointment is confirmed and within consultation time
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     appointment_datetime = datetime.combine(appointment.date, appointment.start_time)
     
     # Allow access 30 minutes before appointment time
@@ -66,7 +66,7 @@ def start_consultation(appointment_id):
     # 2. Create video session using WebRTC/Jitsi
     # 3. Return session details
     
-    room_id = f"room_{appointment.id}_{int(datetime.utcnow().timestamp())}"
+    room_id = f"room_{appointment.id}_{int(datetime.now(timezone.utc).timestamp())}"
     
     return {
         'success': True,

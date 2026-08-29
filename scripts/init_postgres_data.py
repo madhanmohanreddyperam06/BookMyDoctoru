@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """
-MySQL Database Initialization for Doctor Appointment System
-Initializes the MySQL database with tables and sample data
+PostgreSQL Database Initialization for Doctor Appointment System
+Initializes the PostgreSQL database with tables and sample data
 """
 
 import os
 import sys
 from datetime import datetime, timedelta, time
+
+# Add project root to Python path
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from app import create_app, db
 from app.models import User, Admin, Doctor, Patient, Speciality, Shift, Slot, Appointment, Medicine
 
@@ -16,14 +20,14 @@ if sys.platform == 'win32':
     sys.stdout = codecs.getwriter('utf-8')(sys.stdout.buffer, 'strict')
     sys.stderr = codecs.getwriter('utf-8')(sys.stderr.buffer, 'strict')
 
-def init_mysql_database():
-    """Initialize MySQL database with tables and sample data"""
+def init_postgres_database():
+    """Initialize PostgreSQL database with tables and sample data"""
     
     app = create_app()
     
     with app.app_context():
         try:
-            print("🔧 Initializing MySQL database...")
+            print("🔧 Initializing PostgreSQL database...")
             
             # Drop all tables (fresh start)
             print("🗑️  Dropping existing tables...")
@@ -321,7 +325,7 @@ def init_mysql_database():
             total_slots = Slot.query.count()
             print(f"✅ Created {total_slots} time slots")
             
-            print("\n🎉 MySQL database initialization completed successfully!")
+            print("\n🎉 PostgreSQL database initialization completed successfully!")
             print("\n📊 Database Summary:")
             print(f"   👥 Users: {User.query.count()}")
             print(f"   👨‍💼 Admins: {Admin.query.count()}")
@@ -344,4 +348,4 @@ def init_mysql_database():
             sys.exit(1)
 
 if __name__ == '__main__':
-    init_mysql_database()
+    init_postgres_database()

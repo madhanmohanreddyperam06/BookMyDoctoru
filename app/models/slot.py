@@ -1,4 +1,4 @@
-from datetime import datetime, time, date, timedelta
+from datetime import datetime, time, date, timedelta, timezone
 from app import db
 
 class Slot(db.Model):
@@ -13,8 +13,8 @@ class Slot(db.Model):
     is_booked = db.Column(db.Boolean, default=False, nullable=False)
     is_locked = db.Column(db.Boolean, default=False, nullable=False)  # For transactional locking
     locked_until = db.Column(db.DateTime)  # For automatic lock release
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
-    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
     
     # Relationships
     shift = db.relationship('Shift', back_populates='slots')
@@ -41,7 +41,7 @@ class Slot(db.Model):
             return False
         
         # Check if lock has expired
-        if self.locked_until and datetime.utcnow() > self.locked_until:
+        if self.locked_until and datetime.now(timezone.utc) > self.locked_until:
             self.is_locked = False
             self.locked_until = None
             db.session.add(self)
@@ -54,7 +54,7 @@ class Slot(db.Model):
         """Lock slot for transactional booking"""
         if self.is_available():
             self.is_locked = True
-            self.locked_until = datetime.utcnow() + timedelta(minutes=lock_duration_minutes)
+            self.locked_until = datetime.now(timezone.utc) + timedelta(minutes=lock_duration_minutes)
             db.session.add(self)
             # Don't commit here - let caller handle transaction
             return True

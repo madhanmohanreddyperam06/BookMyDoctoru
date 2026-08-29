@@ -49,6 +49,7 @@ def register_patient():
         confirm_password = request.form.get('confirm_password')
         first_name = request.form.get('first_name')
         last_name = request.form.get('last_name')
+        country_code = request.form.get('country_code', '+91')
         phone = request.form.get('phone')
         date_of_birth = request.form.get('date_of_birth')
         gender = request.form.get('gender')
@@ -75,7 +76,7 @@ def register_patient():
                 user_id=user.id,
                 first_name=first_name,
                 last_name=last_name,
-                phone=phone,
+                phone=f"{country_code}{phone}",
                 date_of_birth=datetime.strptime(date_of_birth, '%Y-%m-%d').date(),
                 gender=gender,
                 blood_group=blood_group

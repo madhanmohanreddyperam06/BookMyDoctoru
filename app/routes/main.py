@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, redirect, url_for, jsonify
 from flask_login import login_required, current_user
 from app import db
+from sqlalchemy import text
 
 main = Blueprint('main', __name__)
 
@@ -22,7 +23,7 @@ def health_check():
     """Health check endpoint for monitoring"""
     try:
         # Check database connection
-        db.session.execute(db.text('SELECT 1'))
+        db.session.execute(text('SELECT 1'))
         return jsonify({
             'status': 'healthy',
             'database': 'connected'

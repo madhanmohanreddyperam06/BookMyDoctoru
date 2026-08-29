@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - Doctor Appointment System{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <h1 class="text-center mb-4">Contact Us</h1>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="text-center p-4 bg-light rounded">
+                                <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                                <h5>Address</h5>
+                                <p class="text-muted mb-0">
+                                    1/21-A, Alavalapadu<br>
+                                    Kadapa, Andhra Pradesh 516350
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="text-center p-4 bg-light rounded">
+                                <i class="fas fa-phone fa-2x text-success mb-3"></i>
+                                <h5>Phone</h5>
+                                <p class="text-muted mb-0">
+                                    +91 9110395993
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="text-center p-4 bg-light rounded">
+                                <i class="fas fa-envelope fa-2x text-warning mb-3"></i>
+                                <h5>Email</h5>
+                                <p class="text-muted mb-0">
+                                    madhanmohanreddyperam06@gmail.com
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="text-center p-4 bg-light rounded">
+                                <i class="fas fa-clock fa-2x text-info mb-3"></i>
+                                <h5>Working Hours</h5>
+                                <p class="text-muted mb-0">
+                                    Mon - Sat: 9:00 AM - 6:00 PM<br>
+                                    Sunday: Closed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <h4 class="mb-3">Follow Us</h4>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="https://www.facebook.com" class="btn btn-outline-primary btn-lg" target="_blank">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://x.com/MadhanM16616334?t=Fat391ZrwB1ZF7M1rZ6REg&s=08" class="btn btn-outline-info btn-lg" target="_blank">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/madhan-mohan-reddy-peram-63181b253?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="btn btn-outline-primary btn-lg" target="_blank">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.instagram.com/madhan_me6?igsh=MWR0YngzNGhiaGhmcQ==" class="btn btn-outline-danger btn-lg" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <a href="{{ url_for('auth.register_patient') }}" class="btn btn-primary btn-lg">
+                            Get Started Today <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

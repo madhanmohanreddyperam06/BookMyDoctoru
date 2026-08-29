@@ -1,4 +1,4 @@
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from app import db
 
 class Appointment(db.Model):
@@ -17,8 +17,8 @@ class Appointment(db.Model):
     payment_status = db.Column(db.Enum('pending', 'paid', 'refunded', name='payment_status'), default='pending', nullable=False)
     video_link = db.Column(db.String(500))  # For online consultations
     notes = db.Column(db.Text)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
-    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
     
     # Relationships
     slot = db.relationship('Slot', back_populates='appointment')
@@ -60,7 +60,7 @@ class Appointment(db.Model):
         
         # Check if it's too close to appointment time (e.g., within 2 hours)
         appointment_datetime = datetime.combine(self.date, self.start_time)
-        current_datetime = datetime.utcnow()
+        current_datetime = datetime.now(timezone.utc)
         time_diff = appointment_datetime - current_datetime
         
         return time_diff.total_seconds() > 7200  # 2 hours in seconds

@@ -2,11 +2,12 @@
 
 ## Doctor Appointment Booking Platform
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![Flask](https://img.shields.io/badge/Flask-2.3+-green.svg)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.1+-purple.svg)
-![MySQL](https://img.shields.io/badge/MySQL-8.0+-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.0+-green?style=for-the-badge&logo=flask&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-blue?style=for-the-badge&logo=postgresql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3+-purple?style=for-the-badge&logo=bootstrap&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0+-red?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
 A comprehensive hospital appointment management system supporting Admin, Doctor, and Patient workflows with strict Online/Offline mode separation. BookMyDoctor connects patients with qualified medical professionals for seamless healthcare experiences.
 
@@ -52,7 +53,7 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 - **Flask-WTF 1.1.1** - Form handling & CSRF protection
 - **Flask-Bcrypt 1.0.1** - Password hashing
 - **Flask-SocketIO 5.3.6** - Real-time WebSocket support
-- **PyMySQL 1.1.0** - MySQL database driver
+- **psycopg2-binary 2.9.9** - PostgreSQL database driver
 - **python-dotenv 1.0.0** - Environment variable management
 - **email-validator 2.0.0** - Email validation
 - **Werkzeug 2.3.7** - WSGI utility library
@@ -60,7 +61,7 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 
 ### Database
 
-- **MySQL 8.0+** - Relational database (Development, Testing & Production)
+- **PostgreSQL 14+** - Relational database (Development, Testing & Production)
   - `doctor_appointment_dev` — Development database
   - `doctor_appointment_test` — Testing database
   - `doctor_appointment_prod` — Production database
@@ -85,7 +86,7 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 ### Prerequisites
 
 - Python 3.8+
-- MySQL Server 8.0+
+- PostgreSQL 14+
 - pip and virtualenv
 
 ### Quick Start
@@ -118,14 +119,16 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
    cp .env.example .env
    ```
 
-   Update the `.env` file with your MySQL credentials and secret key:
+   Update the `.env` file with your PostgreSQL credentials and secret key:
 
    ```env
-   MYSQL_HOST=localhost
-   MYSQL_USER=root
-   MYSQL_PASSWORD=your-mysql-password
+   POSTGRES_HOST=localhost
+   POSTGRES_PORT=5432
+   POSTGRES_USER=postgres
+   POSTGRES_PASSWORD=your-postgres-password
+   POSTGRES_DB=doctor_appointment
    SECRET_KEY=your-secret-key-here-generate-a-random-string
-   DATABASE_URL=mysql+pymysql://root:your-mysql-password@localhost/doctor_appointment
+   DATABASE_URL=postgresql://postgres:your-postgres-password@localhost:5432/doctor_appointment
    FLASK_ENV=development
    ```
 
@@ -138,14 +141,11 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 4. **Initialize the database**
 
    ```bash
-   # Create MySQL database
-   python init_mysql.py
-
-   # Create database tables
-   python create_tables.py
+   # Create PostgreSQL database
+   python scripts/create_postgres_db.py
 
    # Seed with sample data
-   python init_mysql_data.py
+   python scripts/init_postgres_data.py
    ```
 
 5. **Start the application**
@@ -170,7 +170,7 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 
    ```env
    SECRET_KEY=your-production-secret-key
-   DATABASE_URL=mysql+pymysql://user:password@production-host/doctor_appointment
+   DATABASE_URL=postgresql://user:password@production-host:5432/doctor_appointment
    FLASK_ENV=production
    ```
 
@@ -185,7 +185,7 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 
 3. **Database setup**
 
-   Ensure MySQL is configured and the database exists on the production server.
+   Ensure PostgreSQL is configured and the database exists on the production server.
 
 4. **Run with production server**
 
@@ -206,29 +206,20 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 
 ### Database Setup
 
-#### MySQL (Default)
+#### PostgreSQL (Default)
 
-- Driver: **PyMySQL** via `mysql+pymysql://` connection string
+- Driver: **psycopg2-binary** via `postgresql://` connection string
 - Configuration: `config.py` and `.env`
 - Separate databases for Development, Testing, and Production environments
 
 #### Database Management
 
 ```bash
-# Check database status
-python check_database.py
-
-# Create MySQL databases
-python init_mysql.py
+# Create PostgreSQL database
+python scripts/create_postgres_db.py
 
 # Initialize with sample data
-python init_mysql_data.py
-
-# Test MySQL connection
-python test_mysql.py
-
-# View database contents
-python view_database.py
+python scripts/init_postgres_data.py
 ```
 
 #### Database Migrations
@@ -248,15 +239,16 @@ flask db upgrade
 
 ```text
 Doctor-Appointment-System/
-├── 📄 .env                        # Environment variables (MySQL config)
+├── 📄 .env                        # Environment variables (PostgreSQL config)
 ├── 📄 .gitignore                  # Git ignore rules
 ├── 📄 LICENSE                     # MIT License
 ├── 📄 README.md                   # Project documentation
 ├── 📄 requirements.txt            # Python dependencies
 ├── 📄 config.py                   # App configuration (Dev/Test/Prod)
 ├── 📄 run.py                      # Main application entry point
-├── 📄 init_mysql.py               # MySQL database creator
-├── 📄 init_mysql_data.py          # Database seeder with sample data
+├── � scripts/                   # Database scripts
+│   ├── 📄 create_postgres_db.py   # PostgreSQL database creator
+│   └── 📄 init_postgres_data.py   # Database seeder with sample data
 ├── 📁 app/                        # Main application package
 │   ├── 📄 __init__.py             # App factory & extension init
 │   ├── 📁 models/                 # SQLAlchemy database models
@@ -367,7 +359,7 @@ The system uses the following main entities:
 - **Enhanced UI/UX**: Modern login/register pages with BookMyDoctor branding, mobile-optimized forms
 - **Phone Number Validation**: Country code selector with 10-digit validation for patient registration
 - **Improved Dashboard Visibility**: Enhanced Recent Appointments section with better visual hierarchy
-- **MySQL Database**: Production-ready relational database with sample data
+- **PostgreSQL Database**: Production-ready relational database with sample data
 
 ## 🛠️ Technical Features
 
@@ -394,15 +386,16 @@ FLASK_APP=run.py
 FLASK_ENV=development
 FLASK_CONFIG=development
 
-# Database Configuration - MySQL
-MYSQL_HOST=localhost
-MYSQL_USER=root
-MYSQL_PASSWORD=your_password
-MYSQL_DATABASE=doctor_appointment
+# Database Configuration - PostgreSQL
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=your_password
+POSTGRES_DB=doctor_appointment
 
-DATABASE_URL=mysql+pymysql://root:your_password@localhost/doctor_appointment
-DEV_DATABASE_URL=mysql+pymysql://root:your_password@localhost/doctor_appointment_dev
-TEST_DATABASE_URL=mysql+pymysql://root:your_password@localhost/doctor_appointment_test
+DATABASE_URL=postgresql://postgres:your_password@localhost:5432/doctor_appointment
+DEV_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/doctor_appointment_dev
+TEST_DATABASE_URL=postgresql://postgres:your_password@localhost:5432/doctor_appointment_test
 
 # Security
 SECRET_KEY=your-secret-key-here
@@ -428,8 +421,8 @@ Database and application settings are managed in `config.py` with separate class
 ## 🧪 Testing
 
 ```bash
-# Test MySQL connection
-python test_mysql.py
+# Test PostgreSQL connection
+python scripts/create_postgres_db.py
 
 # Run tests
 python -m pytest
@@ -458,8 +451,8 @@ flask db migrate -m "Description of changes"
 flask db upgrade
 
 # Or reinitialize with fresh data
-python init_mysql.py
-python init_mysql_data.py
+python scripts/create_postgres_db.py
+python scripts/init_postgres_data.py
 ```
 
 ## 📄 License
