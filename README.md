@@ -93,7 +93,7 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 1. **Clone and setup**
 
    ```bash
-   git clone https://github.com/madhanmohanreddyperam06/BookMyDoctor.git
+   git clone https://github.com/madhanmohanreddyperam06/BookMyDoctoru.git
    cd Doctor-Appointment-System
    python -m venv venv
 

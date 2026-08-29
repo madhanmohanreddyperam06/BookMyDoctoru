@@ -10,6 +10,12 @@ from datetime import datetime, timedelta, time
 from app import create_app, db
 from app.models import User, Admin, Doctor, Patient, Speciality, Shift, Slot, Appointment, Medicine
 
+# Set UTF-8 encoding for Windows console
+if sys.platform == 'win32':
+    import codecs
+    sys.stdout = codecs.getwriter('utf-8')(sys.stdout.buffer, 'strict')
+    sys.stderr = codecs.getwriter('utf-8')(sys.stderr.buffer, 'strict')
+
 def init_mysql_database():
     """Initialize MySQL database with tables and sample data"""
     
