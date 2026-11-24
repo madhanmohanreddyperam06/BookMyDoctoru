@@ -89,16 +89,14 @@ class Slot(db.Model):
     @classmethod
     def generate_slots_for_shift(cls, shift, slot_duration_minutes=15):
         """Generate time slots for a shift"""
-        from datetime import datetime, timedelta
-        
         slots = []
         current_time = datetime.combine(date.min, shift.start_time)
         end_time = datetime.combine(date.min, shift.end_time)
         token_number = 1
-        
+
         while current_time + timedelta(minutes=slot_duration_minutes) <= end_time:
             slot_end = current_time + timedelta(minutes=slot_duration_minutes)
-            
+
             slot = cls(
                 shift_id=shift.id,
                 token_number=token_number,
@@ -107,10 +105,10 @@ class Slot(db.Model):
                 duration_minutes=slot_duration_minutes
             )
             slots.append(slot)
-            
+
             current_time = slot_end
             token_number += 1
-        
+
         return slots
     
     def __repr__(self):

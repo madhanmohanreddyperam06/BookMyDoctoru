@@ -2,16 +2,15 @@
 
 ## Doctor Appointment Booking Platform
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-3.0+-green?style=for-the-badge&logo=flask&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-blue?style=for-the-badge&logo=postgresql&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3+-purple?style=for-the-badge&logo=bootstrap&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0+-red?style=for-the-badge&logo=sqlalchemy&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python)
+![Flask](https://img.shields.io/badge/Flask-3.0+-000000?style=flat-square&logo=flask)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-4169E1?style=flat-square&logo=postgresql)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0+-D71F00?style=flat-square&logo=sqlalchemy)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
 A comprehensive hospital appointment management system supporting Admin, Doctor, and Patient workflows with strict Online/Offline mode separation. BookMyDoctor connects patients with qualified medical professionals for seamless healthcare experiences.
 
-## 📋 Features
+## Features
 
 ### Admin Role
 
@@ -40,7 +39,7 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 - **Online/Offline Appointments**: Join video consultations or view clinic information
 - **Enhanced Registration**: Country code support with phone number validation (10 digits)
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Backend
 
@@ -66,22 +65,21 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
   - `doctor_appointment_test` — Testing database
   - `doctor_appointment_prod` — Production database
 
-### Frontend
+### API
 
-- **HTML5** - Markup structure
-- **CSS3** - Custom styling (`style.css`)
-- **Bootstrap 5.1** - Responsive UI framework
-- **JavaScript** - Client-side logic (`main.js`, `fixes.js`)
-- **Jinja2** - Server-side template engine
-- **Font Awesome 6** - Icon library
-- **Chart.js** - Included in frontend templates for dashboards/analytics
+The application provides a RESTful API for integration with any frontend:
+
+- **Flask-CORS** - Cross-origin resource sharing
+- **JSON Responses** - RESTful API endpoints
+- **Cookie-based Authentication** - Session management
+- **Video Consultation API** - Real-time consultation endpoints
 
 ### Video Consultation
 
 - **Room-based consultation system** with time-gated access control
 - **Flask-SocketIO** for real-time communication support
 
-## 🚀 Installation
+## Installation
 
 ### Prerequisites
 
@@ -160,7 +158,7 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
    - Admin: `admin@hospital.com` / `admin123`
    - Patient: `patient1@email.com` / `patient123`
 
-## 🌐 Deployment
+## Deployment
 
 ### Production Deployment
 
@@ -240,18 +238,16 @@ flask db upgrade
 ```text
 Doctor-Appointment-System/
 ├── 📄 .env                        # Environment variables (PostgreSQL config)
+├── 📄 .env.example                # Environment variables template
 ├── 📄 .gitignore                  # Git ignore rules
 ├── 📄 LICENSE                     # MIT License
 ├── 📄 README.md                   # Project documentation
 ├── 📄 requirements.txt            # Python dependencies
-├── 📄 config.py                   # App configuration (Dev/Test/Prod)
 ├── 📄 run.py                      # Main application entry point
-├── � scripts/                   # Database scripts
-│   ├── 📄 create_postgres_db.py   # PostgreSQL database creator
-│   └── 📄 init_postgres_data.py   # Database seeder with sample data
-├── 📁 app/                        # Main application package
+├──  app/                        # Main application package
 │   ├── 📄 __init__.py             # App factory & extension init
-│   ├── 📁 models/                 # SQLAlchemy database models
+│   ├── � seed.py                 # Database seeding script
+│   ├── �📁 models/                 # SQLAlchemy database models
 │   │   ├── 📄 user.py             # User authentication model
 │   │   ├── 📄 admin.py            # Admin model
 │   │   ├── 📄 doctor.py           # Doctor model
@@ -261,56 +257,30 @@ Doctor-Appointment-System/
 │   │   ├── 📄 slot.py             # Appointment slot model
 │   │   ├── 📄 appointment.py      # Appointment model
 │   │   ├── 📄 prescription.py     # Prescription model
-│   │   └── 📄 medicine.py         # Medicine model
+│   │   ├── 📄 medicine.py         # Medicine model
+│   │   └── 📄 __init__.py         # Models package init
 │   ├── 📁 routes/                 # Flask blueprints & route handlers
+│   │   ├── 📄 api.py              # API endpoints
 │   │   ├── 📄 auth.py             # Authentication routes
 │   │   ├── 📄 admin.py            # Admin dashboard routes
 │   │   ├── 📄 doctor.py           # Doctor dashboard routes
 │   │   ├── 📄 patient.py          # Patient dashboard routes
-│   │   ├── 📄 main.py             # Landing page & general routes
-│   │   └── 📄 video.py            # Video consultation routes
-│   ├── 📁 static/                 # Static assets
-│   │   ├── 📁 css/                # Stylesheets
-│   │   │   └── 📄 style.css       # Custom application styles
-│   │   ├── 📁 js/                 # JavaScript files
-│   │   │   ├── 📄 main.js         # Core client-side logic
-│   │   │   └── 📄 fixes.js        # UI fixes & enhancements
-│   │   └── 📁 images/             # Image assets & icons
-│   └── 📁 templates/              # Jinja2 HTML templates
-│       ├── 📄 base.html           # Base layout template
-│       ├── 📄 video_consultation.html  # Video consultation page
-│       ├── 📁 auth/               # Authentication templates
-│       │   ├── 📄 landing.html    # Landing page
-│       │   ├── 📄 login.html      # Login page
-│       │   ├── 📄 register_patient.html  # Patient registration
-│       │   └── 📄 profile.html    # User profile page
-│       ├── 📁 admin/              # Admin dashboard templates
-│       │   ├── 📄 dashboard.html  # Admin overview
-│       │   ├── 📄 doctors.html    # Doctor management
-│       │   ├── 📄 add_doctor.html # Add new doctor
-│       │   ├── 📄 specialities.html  # Speciality management
-│       │   ├── 📄 add_speciality.html  # Add speciality
-│       │   ├── 📄 shifts.html     # Shift management
-│       │   └── 📄 add_shift.html  # Add new shift
-│       ├── 📁 doctor/             # Doctor dashboard templates
-│       │   ├── 📄 dashboard.html  # Doctor overview
-│       │   ├── 📄 schedule.html   # Duty schedule
-│       │   ├── 📄 appointments.html  # Appointment list
-│       │   ├── 📄 appointment_detail.html  # Appointment detail
-│       │   └── 📄 prescription.html  # Prescription form
-│       └── 📁 patient/            # Patient dashboard templates
-│           ├── 📄 dashboard.html  # Patient overview
-│           ├── 📄 doctors.html    # Browse doctors
-│           ├── 📄 doctor_detail.html  # Doctor profile
-│           ├── 📄 book_appointment.html  # Book appointment
-│           ├── 📄 appointments.html  # Appointment list
-│           ├── 📄 appointment_detail.html  # Appointment detail
-│           ├── 📄 medical_history.html  # Medical history
-│           └── 📄 prescription_detail.html  # Prescription view
+│   │   ├── 📄 main.py             # Main routes & health check
+│   │   ├── 📄 video.py            # Video consultation routes
+│   │   └── 📄 __init__.py         # Routes package init
+│   └── 📁 static/                 # Static assets (optional)
+├── � config/                     # Configuration files
+│   └── 📄 config.py               # App configuration (Dev/Test/Prod)
+├── � scripts/                    # Database scripts
+│   ├── 📄 create_postgres_db.py   # PostgreSQL database creator
+│   ├── 📄 create_tables.py        # Table creation script
+│   └── 📄 init_postgres_data.py   # Database seeder with sample data
+├── � docs/                       # Documentation
+├── � instance/                   # Instance data (SQLite in dev)
 └── 📁 venv/                       # Virtual environment (not tracked)
 ```
 
-## 🗄️ Database Schema
+## Database Schema
 
 The system uses the following main entities:
 
@@ -325,7 +295,7 @@ The system uses the following main entities:
 - **Prescriptions** — Medical prescriptions with diagnosis and follow-up details
 - **Medicines** — Medications linked to prescriptions
 
-## 🔐 Default Login Credentials
+## Default Login Credentials
 
 ### Admin
 
@@ -346,7 +316,7 @@ The system uses the following main entities:
 - Bob Smith: `patient2@email.com` / `patient123`
 - Carol Williams: `patient3@email.com` / `patient123`
 
-## 🎯 Key Features
+## Key Features
 
 - **Role-based Access Control**: Separate Admin, Doctor, and Patient workflows
 - **Online/Offline Consultation Modes**: Distinct consultation pathways
@@ -354,27 +324,24 @@ The system uses the following main entities:
 - **Shift Management**: Morning/Evening/Night shift scheduling
 - **Prescription System**: Complete medical prescriptions with medicines
 - **Video Consultation**: Time-gated room-based video consultation system
-- **Interactive Dashboards**: Chart.js powered analytics and statistics
-- **Responsive Design**: Bootstrap 5 mobile-first responsive layout
-- **Enhanced UI/UX**: Modern login/register pages with BookMyDoctor branding, mobile-optimized forms
-- **Phone Number Validation**: Country code selector with 10-digit validation for patient registration
-- **Improved Dashboard Visibility**: Enhanced Recent Appointments section with better visual hierarchy
+- **RESTful API**: Complete API for frontend integration
+- **Cookie-based Authentication**: Secure session management
 - **PostgreSQL Database**: Production-ready relational database with sample data
 
-## 🛠️ Technical Features
+## Technical Features
 
 - **Flask Application Factory**: Modular app creation pattern
-- **Blueprint Architecture**: Route separation by role (auth, admin, doctor, patient, video)
+- **Blueprint Architecture**: Route separation by role (api, auth, admin, doctor, patient, video, main)
 - **SQLAlchemy ORM**: Type-safe database models and relationships
 - **Flask-Login**: Session-based authentication with user loader
 - **Flask-Bcrypt**: Secure password hashing
 - **Flask-Migrate**: Alembic-based database schema migrations
 - **Flask-WTF**: CSRF protection and form validation
 - **Flask-SocketIO**: WebSocket support for real-time features
-- **Environment Configuration**: Separate Dev/Test/Prod configs via `config.py`
-- **Jinja2 Templating**: Server-side rendering with template inheritance
+- **Flask-CORS**: Cross-origin resource sharing for API access
+- **Environment Configuration**: Separate Dev/Test/Prod configs via `config/config.py`
 
-## ⚙️ Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -410,7 +377,7 @@ MAIL_PASSWORD=
 
 ### Application Configuration
 
-Database and application settings are managed in `config.py` with separate classes:
+Database and application settings are managed in `config/config.py` with separate classes:
 
 | Config Class        | Purpose                | Database                        |
 | ------------------- | ---------------------- | ------------------------------- |
@@ -418,7 +385,7 @@ Database and application settings are managed in `config.py` with separate class
 | `TestingConfig`     | Automated testing      | `doctor_appointment_test`       |
 | `ProductionConfig`  | Production deployment  | `doctor_appointment_prod`       |
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Test PostgreSQL connection
@@ -431,7 +398,7 @@ python -m pytest
 python -m pytest --cov=app
 ```
 
-## 🤝 Development
+## Development
 
 ### Adding New Features
 
@@ -455,11 +422,11 @@ python scripts/create_postgres_db.py
 python scripts/init_postgres_data.py
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -467,13 +434,13 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 4. Add tests if applicable
 5. Submit a pull request
 
-## 📞 Support
+## Support
 
 For support and questions, please open an issue in the repository or contact:
 
 ### Madhan Mohan Reddy Peram
 
-- 📧 Email: [madhanmohanreddyperam06@gmail.com](mailto:madhanmohanreddyperam06@gmail.com)
-- 📱 Mobile: +91 9110395993
-- 🔗 LinkedIn: [Madhan Mohan Reddy Peram](https://www.linkedin.com/in/madhan-mohan-reddy-peram-63181b253)
-- 🐦 Twitter: [@MadhanM16616334](https://x.com/MadhanM16616334)
+- Email: [madhanmohanreddyperam06@gmail.com](mailto:madhanmohanreddyperam06@gmail.com)
+- Mobile: +91 9110395993
+- LinkedIn: [Madhan Mohan Reddy Peram](https://www.linkedin.com/in/madhan-mohan-reddy-peram-63181b253)
+- Twitter: [@MadhanM16616334](https://x.com/MadhanM16616334)

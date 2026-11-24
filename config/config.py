@@ -7,13 +7,32 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
+def get_database_uri():
+    db_url = os.environ.get('DATABASE_URL')
+    if not db_url:
+        return 'sqlite:///doctor_appointment.db'
+    if db_url.startswith('postgresql'):
+        try:
+            import psycopg2
+            from urllib.parse import urlparse
+            p = urlparse(db_url)
+            conn = psycopg2.connect(
+                dbname=p.path.lstrip('/'),
+                user=p.username,
+                password=p.password,
+                host=p.hostname or 'localhost',
+                port=p.port or 5432,
+                connect_timeout=1
+            )
+            conn.close()
+            return db_url
+        except Exception:
+            return 'sqlite:///doctor_appointment.db'
+    return db_url
+
 class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY')
-    if not SECRET_KEY:
-        raise ValueError("SECRET_KEY environment variable must be set")
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
-    if not SQLALCHEMY_DATABASE_URI:
-        raise ValueError("DATABASE_URL environment variable must be set")
+    SECRET_KEY = os.environ.get('SECRET_KEY') or 'doctor-appointment-secret-key-2024'
+    SQLALCHEMY_DATABASE_URI = get_database_uri()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # Session configuration
@@ -36,16 +55,17 @@ class Config:
 
 class DevelopmentConfig(Config):
     DEBUG = True
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+    SQLALCHEMY_DATABASE_URI = get_database_uri()
+
 
 class TestingConfig(Config):
     TESTING = True
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+    SQLALCHEMY_DATABASE_URI = get_database_uri()
     WTF_CSRF_ENABLED = False
 
 class ProductionConfig(Config):
     DEBUG = False
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+    SQLALCHEMY_DATABASE_URI = get_database_uri()
     
     # Security settings
     SESSION_COOKIE_SECURE = True

@@ -1,6 +1,7 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 from app import db
 from .appointment import Appointment
+from .shift import Shift
 
 class Doctor(db.Model):
     __tablename__ = 'doctors'
@@ -34,14 +35,12 @@ class Doctor(db.Model):
         return self.shifts.filter_by(is_active=True).order_by(Shift.date, Shift.start_time)
     
     def get_upcoming_appointments(self, limit=10):
-        from datetime import date
         return self.appointments.filter(
             Appointment.date >= date.today(),
             Appointment.status.in_(['confirmed', 'completed'])
         ).order_by(Appointment.date, Appointment.start_time).limit(limit).all()
-    
+
     def get_today_appointments(self):
-        from datetime import date
         return self.appointments.filter(
             Appointment.date == date.today()
         ).order_by(Appointment.start_time).all()

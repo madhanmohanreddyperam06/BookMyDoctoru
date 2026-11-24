@@ -57,12 +57,12 @@ class Appointment(db.Model):
         """Check if appointment can be cancelled"""
         if self.status in ['completed', 'cancelled', 'no_show']:
             return False
-        
+
         # Check if it's too close to appointment time (e.g., within 2 hours)
-        appointment_datetime = datetime.combine(self.date, self.start_time)
+        appointment_datetime = datetime.combine(self.date, self.start_time, tzinfo=timezone.utc)
         current_datetime = datetime.now(timezone.utc)
         time_diff = appointment_datetime - current_datetime
-        
+
         return time_diff.total_seconds() > 7200  # 2 hours in seconds
     
     def complete_appointment(self):

@@ -37,14 +37,12 @@ class Patient(db.Model):
         return today.year - self.date_of_birth.year - ((today.month, today.day) < (self.date_of_birth.month, self.date_of_birth.day))
     
     def get_upcoming_appointments(self, limit=5):
-        from datetime import date
         return self.appointments.filter(
             Appointment.date >= date.today(),
             Appointment.status.in_(['confirmed', 'completed'])
         ).order_by(Appointment.date, Appointment.start_time).limit(limit).all()
-    
+
     def get_past_appointments(self, limit=10):
-        from datetime import date
         return self.appointments.filter(
             Appointment.date < date.today()
         ).order_by(Appointment.date.desc(), Appointment.start_time.desc()).limit(limit).all()

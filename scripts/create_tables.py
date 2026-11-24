@@ -49,7 +49,7 @@ def create_tables():
             
             print("\n🎉 Database initialization completed!")
             print("\n📋 Next steps:")
-            print("1. Run: python init_mysql_data.py to seed sample data")
+            print("1. Run: python init_postgres_data.py to seed sample data")
             print("2. Run: python run.py to start the application")
             
     except Exception as e:

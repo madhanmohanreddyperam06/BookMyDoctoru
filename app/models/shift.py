@@ -1,5 +1,6 @@
 from datetime import datetime, time, date, timezone
 from app import db
+from .slot import Slot
 
 class Shift(db.Model):
     __tablename__ = 'shifts'
@@ -16,11 +17,9 @@ class Shift(db.Model):
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
     updated_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
     
-    # Relationships
     doctor = db.relationship('Doctor', back_populates='shifts')
     slots = db.relationship('Slot', back_populates='shift', cascade='all, delete-orphan', lazy='dynamic')
     
-    # Composite index for efficient querying
     __table_args__ = (
         db.Index('idx_shift_doctor_date', 'doctor_id', 'date', 'consultation_mode'),
         db.UniqueConstraint('doctor_id', 'date', 'start_time', 'consultation_mode', name='unique_shift_time'),
