@@ -1,7 +1,5 @@
 # BookMyDoctor
 
-## Doctor Appointment Booking Platform
-
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python)
 ![Flask](https://img.shields.io/badge/Flask-3.0+-000000?style=flat-square&logo=flask)
@@ -455,5 +453,5 @@ Doctor Appointment System/
 
 ---
 <div align="center">
-© 2026 Campus Finder. All rights reserved.
+© 2026 BookMyDoctor. All rights reserved.
 </div>
