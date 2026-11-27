@@ -11,8 +11,6 @@ A comprehensive hospital appointment management system supporting Admin, Doctor,
 
 ## Features
 
-[Architecture](#architecture) · [Workflows & Charts](#workflows--charts) · [Tech Stack](#tech-stack) · [Database](#database-schema) · [API](#api-reference) · [Setup](#installation) · [Deployment](#deployment)
-
 ### Role Capabilities
 
 | Area | Admin | Doctor | Patient |
